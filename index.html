@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genshin Impact 6.0 "Luna I" - Complete Update Guide</title>
+    <link rel="icon" type="image/x-icon" href="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/2699.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #122437 0%, #132030 20%, #002445 40%, #193a5f 60%, #121f2f 80%, #7ecfed 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation with Glassmorphism */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-top: none;
+            padding: 15px 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.95);
+            text-decoration: none;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 10px 15px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-links a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.3)),
+                        url('background.png') no-repeat center center/cover;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #4a90e2, #667eea);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.4);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        /* Section Styling with Glassmorphism */
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin: 40px 0;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #4a90e2, #667eea);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            position: relative;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(45deg, #4a90e2, #667eea);
+        }
+
+        /* Grid Layouts */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;            
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .grid-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .grid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .grid-item h3 {
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Enhanced New Region Grid Item */
+        .grid-item,
+        .new-region-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .grid-item:hover,
+        .new-region-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .region-image-container {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .region-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .new-region-item:hover .region-image {
+            transform: scale(1.1);
+        }
+
+        .region-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(102, 126, 234, 0.3) 50%, rgba(118, 75, 162, 0.6) 100%);
+        }
+
+        .region-content {
+            padding: 25px;
+            position: relative;
+        }
+
+        .region-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-shadow: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .region-locations {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        @media (max-width: 768px) {
+        .region-locations {
+            flex-direction: column;
+            align-items: stretch;
+            }
+        }
+
+        .location-card {
+            width: 240px; /* Set a fixed width for all cards */
+            min-width: 240px;
+            max-width: 240px;
+            height: 320px; /* Set a fixed height for all cards */
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.08); /* Slight glass effect */
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .location-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .location-image {
+            width: 100%;
+            height: 180px; /* Fixed height for image */
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .location-card:hover .location-image {
+            transform: scale(1.05);
+        }
+
+        .location-info {
+            flex: 1;
+            padding: 15px;
+            background: rgba(0,0,0,0.0); /* Fully transparent background */
+            color: rgba(255,255,255,0.95);
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5); /* Improves readability */
+            height: 120px; /* Fixed height for scroll area */
+        overflow-y: auto; /* Enable vertical scroll */
+        }
+
+        .location-info::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .location-info::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+        }
+
+        .location-name {
+            font-weight: bold;
+            color: rgba(255,255,255,0.98);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+        }
+
+        .location-description {
+            font-size: 0.92rem;
+            color: rgba(255,255,255,0.88);
+            line-height: 1.4;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+        background: none; /* No background */
+    }
+
+        /* Flexbox Layout */
+        .flex-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .flex-item {
+            flex: 1;
+            min-width: 250px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .flex-item:hover {
+            transform: scale(1.05);
+        }
+
+        .flex-item h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* Character Cards */
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        /* Character Cards with Glassmorphism */
+        .character-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .character-info {
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .character-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .character-element {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .character-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Tables with Glassmorphism */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-table th {
+            background: rgba(74, 144, 226, 0.3);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .info-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .info-table tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Event List */
+        .event-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .event-list li {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .event-list li:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+        }
+
+        .event-title {
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 5px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #4a90e2;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section {
+                padding: 40px 20px;
+            }
+            
+            .flex-container {
+                flex-direction: column;
+            }
+
+            .region-locations {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Genshin 6.0</a>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#characters">Characters</a></li>
+                <li><a href="#region">Nod-Krai</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#features">Features</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Genshin Impact 6.0</h1>
+            <p>Luna I Update - Released September 10, 2025</p>
+            <a href="#overview" class="cta-button">Explore the Update</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Overview Section -->
+        <section id="overview" class="section">
+            <h2 class="section-title">Update Overview</h2>
+            <div class="grid-container">
+                <div class="grid-item">
+                    <div class="region-image-container">
+                        <img src="release.png" alt="Release" class="region-image">
+                        <div class="region-image-overlay"></div>
+                    </div>
+                    <h3>🗓️ Release Date</h3>
+                    <p>September 10, 2025 - Coinciding with the Anniversary Festival, making it one of the most rewarding patches to date.</p>
+                </div>
+                
+                <!-- New Region Section -->
+                <div class="grid-item new-region-item">
+                    <div class="region-image-container">
+                        <img src="nod krai region.jpg" alt="Nod-Krai Landscape" class="region-image">
+                        <div class="region-image-overlay"></div>
+                    </div>
+                    <div class="region-content">
+                        <h3>🌍 Nod-Krai Region</h3>
+                        <p>Discover the mystical frozen landscapes of Nod-Krai, where ancient secrets lie buried beneath eternal snow and aurora-lit skies paint breathtaking vistas across crystalline peaks.</p>
+                    </div>
+                </div>
+
+                <div class="grid-item">
+                    <h3>✨ Anniversary Rewards</h3>
+                    <p>Celebrate Genshin's anniversary with special events, free characters, and exclusive rewards for all Travelers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Characters Section -->
+        <section id="characters" class="section">
+            <h2 class="section-title">New Characters</h2>
+            <div class="character-grid">
+                <div class="character-card">
+                    <img src="lauma.jpg" alt="Lauma" style="width:100%;height:180px;object-fit:cover;">
+                    <div class="character-info">
+                        <h3 class="character-name">Lauma</h3>
+                        <span class="character-element">Phase 1</span>
+                        <p class="character-description">A mysterious character from Nod-Krai bringing new elemental abilities and unique gameplay mechanics to your team composition.</p>
+                    </div>
+                </div>
+                <div class="character-card">
+                    <img src="aino.jpg" alt="Aino" style="width:100%;height:180px;object-fit:cover;">
+                    <div class="character-info">
+                        <h3 class="character-name">Aino</h3>
+                        <span class="character-element">Phase 1</span>
+                        <p class="character-description">Another powerful addition to your roster, Aino offers versatile combat options and synergizes well with existing characters.</p>
+                    </div>
+                </div>
+                <div class="character-card">
+                    <img src="flins.jpg" alt="Flins" style="width:100%;height:180px;object-fit:cover;">
+                    <div class="character-info">
+                        <h3 class="character-name">Flins</h3>
+                        <span class="character-element">Phase 2</span>
+                        <p class="character-description">Coming in future phases, Flins promises to bring exciting new gameplay elements and story developments.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-container">
+                <div class="flex-item">
+                    <img src="nahida.jpg" alt="Nahida" style="width:100%;height:180px;object-fit:cover;">
+                    <h3>Nahida Returns in Phase 1</h3>
+                    <p>The beloved Dendro Archon returns with new trail effects and enhanced abilities in this update.</p>
+                </div>
+                <div class="flex-item">
+                    <img src="yelan.jpg" alt="Lauma" style="width:100%;height:180px;object-fit:cover;">
+                    <h3>Yelan Returns in Phase 2</h3>
+                    <p>Experience new trail effects for Yelan, adding visual flair to her already impressive skill set.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner Information -->
+        <section class="section">
+            <h2 class="section-title">Banner Schedule</h2>
+            <table class="info-table">
+                <thead>
+                    <tr>
+                        <th>Banner Type</th>
+                        <th>Featured Characters</th>
+                        <th>Phase</th>
+                        <th>Special Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Character Event Wish</td>
+                        <td>Lauma, Aino</td>
+                        <td>Phase 1</td>
+                        <td>New characters debut</td>
+                    </tr>
+                    <tr>
+                        <td>Character Event Wish</td>
+                        <td>Nahida</td>
+                        <td>Phase 1</td>
+                        <td>With new trail effects</td>
+                    </tr>
+                    <tr>
+                        <td>Chronicled Wish</td>
+                        <td>Sumeru Characters</td>
+                        <td>6.0 Special</td>
+                        <td>Anniversary exclusive</td>
+                    </tr>
+                    <tr>
+                        <td>Future Banner</td>
+                        <td>Flins</td>
+                        <td>Later Phase</td>
+                        <td>Coming soon</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Region Section -->
+        <section id="region" class="section">
+            <h2 class="section-title">Nod-Krai Region</h2>
+            <div class="grid-container">
+                <div class="grid-item">
+                    <h3>🏔️ New Landscapes</h3>
+                    <p>Discover breathtaking vistas and unique geographical features that set Nod-Krai apart from other regions in Teyvat.</p>
+
+                    <!-- Nod-Krai Location Showcase -->
+            <div class="region-locations">
+                <div class="location-card">
+                    <img src="paha isle.jpg" alt="Paha Isle" class="location-image">
+                    <div class="location-info">
+                        <div class="location-name">Paha Isle</div>
+                        <p class="location-description">A staging ground for Fatui personnel based in Nod-Krai, operating through a high-tech complex called the Kuuvahki Experimental Design Bureau.</p>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <img src="nasha town.jpg" alt="Nasha Town" class="location-image">
+                    <div class="location-info">
+                        <div class="location-name">Nasha Town</div>
+                        <p class="location-description">Nasha Town is a subarea and a main city located in Lempo Isle, Nod-Krai. It is a seaside settlement that serves as Nod-Krai's main port. Nasha Town was first mentioned in the On the Trail of Behemoths event. Both the "Speranza" and the Voynich Guild operate in this area.</p>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <img src="silvermoon hall.jpg" alt="Silvermoon Hall" class="location-image">
+                    <div class="location-info">
+                        <div class="location-name">Silvermoon Hall</div>
+                        <p class="location-description">Silvermoon Hall: Selenic Chronicles is the Reputation system for Columbina in Silvermoon Hall, Nod-Krai. The system is unlocked by completing the Archon Quest The Dark Side of Memory in Song of the Welkin Moon: Act II - Elegy of Dust and Lamplight. The records can be viewed by talking to the Record-Keeping Kuuhenki.</p>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <img src="lempo isle.jpg" alt="Lempo Isle" class="location-image">
+                    <div class="location-info">
+                        <div class="location-name">Lempo Isle</div>
+                        <p class="location-description">Lempo Isle is an area located in Nod-Krai. The Clink-Clank Krumkake Craftshop run by Aino is based here.</p>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <img src="hiisi island.jpg" alt="Hiisi Island" class="location-image">
+                    <div class="location-info">
+                        <div class="location-name">Hiisi Island</div>
+                        <p class="location-description">Hiisi Island is a mysterious landmass shrouded in fog, home to elusive creatures and hidden treasures waiting to be discovered.</p>
+                    </div>
+                </div>
+            </div>
+                </div>
+                <div class="grid-item">
+                    <h3>🧩 Fresh Puzzles</h3>
+                    <p>Challenge your mind with innovative puzzle mechanics and environmental interactions exclusive to this new territory.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>🗝️ Hidden Secrets</h3>
+                    <p>Uncover ancient mysteries and forgotten lore as you explore every corner of this enigmatic new land.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>⚔️ New Enemies</h3>
+                    <p>Face off against unique monsters and bosses that inhabit the wilds of Nod-Krai, each with their own combat patterns.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="section">
+            <h2 class="section-title">Special Events</h2>
+            <ul class="event-list">
+                <li>
+                    <div class="event-title">To Temper Thyself</div>
+                    <p>Participate in this challenging event to test your skills and earn valuable rewards including enhancement materials and primogems.</p>
+                </li>
+                <li>
+                    <div class="event-title">Free 5-Star Character</div>
+                    <p>Claim your free 5-star character as part of the anniversary celebration. Don't miss this limited-time opportunity!</p>
+                </li>
+                <li>
+                    <div class="event-title">Clink Clash</div>
+                    <p>Engage in this exciting minigame event featuring unique mechanics and exclusive rewards for participating players.</p>
+                </li>
+                <li>
+                    <div class="event-title">Anniversary Festival</div>
+                    <p>Join the grand celebration with special login bonuses, commemorative items, and community events throughout the patch.</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- New Features Section -->
+        <section id="features" class="section">
+            <h2 class="section-title">New Features & Improvements</h2>
+            <div class="flex-container">
+                <div class="flex-item">
+                    <h3>🎨 UGC Module</h3>
+                    <p>The upcoming User Generated Content module will allow players to design and create their own custom domains and game levels, bringing endless creativity to Genshin Impact.</p>
+                </div>
+                <div class="flex-item">
+                    <h3>✨ Trail Effects</h3>
+                    <p>Enhanced visual effects for Yelan and Nahida add new flair to combat and exploration, making every action more visually spectacular.</p>
+                </div>
+                <div class="flex-item">
+                    <h3>🎁 Anniversary Rewards</h3>
+                    <p>Enjoy the most generous reward system yet, with special anniversary bonuses that make this patch incredibly rewarding for all players.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#characters">Characters</a>
+            <a href="#region">Nod-Krai</a>
+            <a href="#events">Events</a>
+        </div>
+        <p>&copy; 2025 Genshin Impact 6.0 Guide. This is an unofficial fan site.</p>
+        <p>Genshin Impact is a trademark of miHoYo/HoYoverse.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar with glassmorphism
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.15)';
+                navbar.style.backdropFilter = 'blur(25px)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.1)';
+                navbar.style.backdropFilter = 'blur(20px)';
+            }
+        });
+
+        // Add hover effects to character cards
+        document.querySelectorAll('.character-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) rotateX(5deg)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) rotateX(0)';
+            });
+        });
+
+        // Enhanced hover effects for location cards
+        document.querySelectorAll('.location-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+                this.querySelector('.location-image').style.filter = 'brightness(1.1)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.querySelector('.location-image').style.filter = 'brightness(1)';
+            });
+        });
+    </script>
+</body>
+</html>
